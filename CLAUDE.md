@@ -40,6 +40,7 @@ All resources currently live in the root module (no sub-modules yet). As scope e
 | `tsu-chiman2.tf` | tsu-chiman2 サービス用リソース |
 | `keiba-site.tf` | 友人向け競馬予想の静的サイト（S3 静的ウェブサイト・GetObject のみ公開）と、homehub からのアップロード専用 IAM ユーザー `keiba-site-publisher`（アクセスキーは Terraform 外で発行） |
 | `homehub-backup.tf` | 自宅サーバー homehub の写真バックアップ先（S3 Deep Archive バケット + 書き込み専用 IAM ユーザー `homehub-backup`。アクセスキーは Terraform 外で発行） |
+| `aws-news-notifier.tf` | AWS 新機能通知（homehub）の日本語要約用 IAM ユーザー `aws-news-notifier`（Bedrock の Claude Haiku 4.5 の呼び出しのみ。アクセスキーは Terraform 外で発行） |
 
 ### Importing existing AWS resources
 
