@@ -34,7 +34,8 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          # アカウント ID はシークレットに置く（公開リポジトリなので、ログで伏せ字にするため）
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/bar504-github-actions
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
@@ -55,10 +56,14 @@ jobs:
         env:
           PLAN: ${{ steps.plan.outputs.stdout }}
           OUTCOME: ${{ steps.plan.outcome }}
+          AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
         uses: actions/github-script@v9
         with:
           script: |
-            const plan = process.env.PLAN || '';
+            // ログと違い、コメントの本文は自動では伏せ字にならない
+            const accountId = process.env.AWS_ACCOUNT_ID;
+            if (!accountId) throw new Error('AWS_ACCOUNT_ID が未設定のため、plan をコメントしない');
+            const plan = (process.env.PLAN || '').replaceAll(accountId, '<ACCOUNT_ID>');
             const outcome = process.env.OUTCOME;
             const output = `#### Terraform Plan \`${outcome}\`
             <details><summary>Show Plan</summary>
